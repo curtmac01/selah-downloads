@@ -1,14 +1,14 @@
-/* Selah on the web: pared down to the Bible, audio, Study AI and Settings. */
-html.web112 #tabbar :is(#marks,#findBtn,#homeBtn),html.web112 #hub #hubNav79,html.web112 #hub #hubTabs>:not(#hubClose){display:none!important}
-html.web112 #tabbar #settings112::after{content:"Settings"}
-html.web112 #tabbar #settings112{order:-1}
+/* Selah on the web. The pared-down build keeps only the Bible, audio, Study AI and Settings. */
+html.pared112 #tabbar :is(#marks,#findBtn,#homeBtn),html.pared112 #hub #hubNav79,html.pared112 #hub #hubTabs>:not(#hubClose){display:none!important}
+html.pared112 #tabbar #settings112::after{content:"Settings"}
+html.pared112 #tabbar #settings112{order:-1}
 /* Things only the apps can do. */
 html.web112 #updates61,html.relay112 #own105,html.relay112 #builtin105{display:none!important}
 /* On a computer or tablet: the reader on the left and Study AI as a right sidebar, in a centered window. */
 @media (min-width:900px){
- html.web112{background:#0b1118}
- html.web112 body{max-width:1240px;margin:0 auto;height:100dvh;overflow:hidden;transform:translateZ(0);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 20px 80px rgba(0,0,0,.45)}
- html.web112 body aside#side:not(.typing94){left:auto!important;right:0;width:min(460px,42%)!important;border-radius:0;box-shadow:none;border-width:0 0 0 1px}
- html.web112 body aside#side #grip79{display:none}
- html.web112 body.companionOpen :is(main,#folio83,#tabbar){margin-right:min(460px,42%)}
+ html.phone.web112{background:#0b1118}
+ html.phone.web112 body{max-width:1240px;margin:0 auto;height:100dvh;overflow:hidden;transform:translateZ(0);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 20px 80px rgba(0,0,0,.45)}
+ html.phone.web112 body aside#side:not(.typing94){left:auto!important;right:0;width:min(460px,42%)!important;border-radius:0;box-shadow:none;border-width:0 0 0 1px}
+ html.phone.web112 body aside#side #grip79{display:none}
+ html.phone.web112 body.companionOpen :is(main,#folio83,#tabbar){margin-right:min(460px,42%)}
 }

@@ -28,7 +28,7 @@
   try{const db=await open();[study,translations]=await Promise.all([read(db,'kv','study'),read(db,'translations')]);db.close()}catch{}
   // Each browser gets its own random credential for the Study AI relay, like each app install does.
   // A copy posted as plain files (no relay) uses the reader's own key instead.
-  const relay=document.querySelector('meta[name="selah-relay"]')?.content!=='off';
+  const relay=document.querySelector('meta[name="selah-relay"]')?.content!=='off',pared=!!document.querySelector('meta[name="selah-pared"]');
   let id='';
   if(relay){
    let token=localStorage.getItem('selah.web.device')||'';
@@ -36,7 +36,7 @@
    id=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))
   }
   const [html,shim,css]=await Promise.all([app(),fetch('shim.js').then(r=>r.text()),fetch('web.css').then(r=>r.text())]);
-  window.__selahWeb={study:typeof study==='string'?study:null,translations:Array.isArray(translations)?translations:[],id,relay};
+  window.__selahWeb={study:typeof study==='string'?study:null,translations:Array.isArray(translations)?translations:[],id,relay,pared};
   const head='<meta charset="utf-8">',at=html.indexOf(head);
   if(at<0)throw Error('Unexpected page');
   const page=html.slice(0,at+head.length)

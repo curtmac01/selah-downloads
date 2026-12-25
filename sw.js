@@ -1,5 +1,5 @@
 // Keeps Selah opening without a connection. build.mjs stamps the version, so each new build replaces the old files.
-const VERSION="selah-web-ec592c3406d7";
+const VERSION="selah-web-f59d48f1ac82";
 const FILES=['./','index.html','boot.js','shim.js','web.css','app.html.gz','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

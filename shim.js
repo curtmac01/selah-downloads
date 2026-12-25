@@ -4,8 +4,12 @@
 // straight to OpenAI, Claude or Gemini with the reader's own key, kept only in this browser (static).
 (()=>{
  const W=window.__selahWeb||{},relay=W.relay!==false;
- window.selahWeb=true;window.selahPhone=true;window.selahNT=false;window.selahCancel16=true;
- document.documentElement.classList.add('phone','web112',relay?'relay112':'own112');
+ // The whole app: the Mac layout on a computer-sized window, the iPhone layout (with audio) on phones and small windows.
+ // A pared-down build (meta selah-pared) keeps only the Bible, audio, Study AI and Settings.
+ const pared=!!W.pared,mac=!pared&&matchMedia('(min-width:900px)').matches;
+ window.selahWeb=true;window.selahNT=false;window.selahCancel16=true;
+ if(!mac)window.selahPhone=true;
+ document.documentElement.classList.add('web112',relay?'relay112':'own112',...(mac?[]:['phone']),...(pared?['pared112']:[]));
  window.selahStored=W.study||null;
  window.selahTranslations=W.translations||[];
  if(relay&&/^[a-f0-9]{64}$/.test(W.id||''))window.selahDeviceID=W.id;
@@ -180,7 +184,7 @@
  }
  window.webkit={messageHandlers:{selah:{postMessage:b=>handle(b)}}};
  // Pared down: no Menu or Search tabs. Settings takes their place, beside Bible and Study AI.
- document.addEventListener('DOMContentLoaded',()=>{
+ if(pared)document.addEventListener('DOMContentLoaded',()=>{
   const bar=document.getElementById('tabbar');if(!bar||document.getElementById('settings112'))return;
   const b=document.createElement('button');b.id='settings112';b.setAttribute('aria-label','Settings');
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
